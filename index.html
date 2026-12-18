@@ -87,21 +87,23 @@
       width: auto;
     }
 
-    /* Main — centred panel, footer pinned on short pages */
+    /* Stacked panels, footer pinned on short pages */
     main {
-      flex: 1;
+      flex: 1 0 auto;
       display: flex;
+      flex-direction: column;
       align-items: center;
-      justify-content: center;
+      gap: 1rem;
       padding: 2rem 1rem;            /* px-4, breathing room on short viewports */
     }
 
     .panel {
       width: 100%;
-      max-width: 24rem;              /* max-w-sm, as the login card */
-      border: 1px solid var(--color-border);
-      border-radius: 0.75rem;        /* rounded-xl */
-      padding: 1.5rem;               /* p-6 */
+      max-width: 42rem;
+      border: 1px solid #4d8985;
+      border-radius: 1.25rem;
+      padding: clamp(1.5rem, 5vw, 3rem);
+      text-align: center;
     }
 
     .panel h1 {
@@ -109,6 +111,10 @@
       font-weight: 600;
       color: var(--color-text);
       margin-bottom: 0.75rem;
+    }
+
+    .panel h1 span {
+      color: var(--color-primary);
     }
 
     .lede {
@@ -119,14 +125,16 @@
 
     .btn-primary {
       display: block;
-      width: 100%;
+      width: fit-content;
+      max-width: 100%;
+      margin: 0 auto;
       text-align: center;
       text-decoration: none;
-      border-radius: 0.5rem;         /* rounded-lg */
-      padding: 0.625rem 1rem;        /* py-2.5 px-4 */
+      border-radius: 9999px;
+      padding: 0.75rem 1.5rem;
       font-size: var(--text-body);
       font-weight: 500;
-      background: var(--color-primary);
+      background: #76c9bd;
       color: var(--color-on-primary);
       transition: opacity 150ms;
     }
@@ -136,8 +144,8 @@
     }
 
     .btn-primary:focus-visible {
-      outline: none;
-      box-shadow: 0 0 0 2px rgba(45, 212, 191, 0.5);
+      outline: 3px solid var(--color-text);
+      outline-offset: 3px;
     }
 
     .listed {
@@ -150,6 +158,42 @@
       color: var(--color-primary);
       text-decoration: underline;
       text-underline-offset: 2px;
+    }
+
+    .phase-two {
+      background: linear-gradient(110deg, #173b3d 0%, var(--color-bg) 50%, #30243e 100%);
+    }
+
+    .phase-two-label {
+      display: inline-block;
+      padding: 0.4rem 1rem;
+      border: 1px solid #76c9bd;
+      border-radius: 9999px;
+      color: #c3eee7;
+      font-size: var(--text-caption);
+      font-weight: 700;
+      margin-bottom: 1rem;
+    }
+
+    .phase-two h2 {
+      font-size: var(--text-page-title);
+      margin-bottom: 0.75rem;
+    }
+
+    .phase-two p {
+      line-height: 1.5;
+    }
+
+    .phase-two a {
+      color: #8ce4d8;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+
+    .phase-two a:focus-visible {
+      outline: 3px solid var(--color-text);
+      outline-offset: 3px;
+      border-radius: 2px;
     }
 
     footer {
@@ -177,11 +221,16 @@
 
   <main>
     <div class="panel">
-      <h1>Digital Waste Tracking</h1>
-      <p class="lede">Digital tools for better waste management.<br><br>WasteDoc is a suite of digital products designed to simplify and streamline Digital Waste Tracking.<br><br>WasteDoc Receipt is now live. Log incoming loads in just a few keystrokes and submit them directly to Digital Waste Tracking.<br><br>Please sign in below if you already have an account. If you're new to WasteDoc, you can find out more <a href="https://www.albion-environmental.co.uk/digital-waste-tracking-dwt/digital-waste-tracking-wastedoc-receipt/">here</a>.</p>
-      <a class="btn-primary" href="https://receipt.wastedoc.co.uk">Sign in to WasteDoc</a>
+      <h1>WasteDoc <span>Receipt</span></h1>
+      <p class="lede">WasteDoc Receipt is now live. Log incoming loads in just a few keystrokes and submit them directly to Digital Waste Tracking.<br><br>Please sign in below if you already have an account. If you're new to WasteDoc, you can find out more <a href="https://www.albion-environmental.co.uk/digital-waste-tracking-dwt/digital-waste-tracking-wastedoc-receipt/">here</a>.</p>
+      <a class="btn-primary" href="https://receipt.wastedoc.co.uk">Sign in to WasteDoc Receipt</a>
       <p class="listed">WasteDoc has successfully integrated with Digital Waste Tracking and appears on the <a href="https://www.gov.uk/government/publications/report-receipt-of-waste-choose-a-software-provider/report-receipt-of-waste-choose-a-software-provider">gov.uk software provider list</a>.</p>
     </div>
+    <section class="panel phase-two" aria-labelledby="phase-two-heading">
+      <div class="phase-two-label">Coming October 2027</div>
+      <h2 id="phase-two-heading">Get ready for Phase 2 of Digital Waste Tracking</h2>
+      <p>If you are a waste carrier, broker or dealer or you just want to find out more about what we’re developing, please <a href="mailto:info@albion-environmental.co.uk">register your interest here</a>.</p>
+    </section>
   </main>
 
   <!-- <footer>Velara HSEC Ltd 2026</footer> -->
